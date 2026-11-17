@@ -46,57 +46,56 @@ const DISH_DIR = '/dishes/OneDrive_3_9-24-2026';
 export const benefitCategories: BenefitCategory[] = [
   {
     id: 'daily-energy',
-    title: 'Daily Energy & Nourishment',
-    icon: 'energy',
-    summary:
-      'Nutritious and satisfying meals to help you stay energised throughout your confinement.',
-    ingredients: [
-      ingredient('Chicken', 'Raw Chicken Breast Fillets on White'),
-      ingredient('Walnut', 'Golden Walnut Kernels on White'),
-      ingredient('Black beans', 'Glossy Black Bean Mound'),
-    ],
-    dishes: [
-      {
-        name: 'Mind Boosting Walnut Black Bean Pork Ribs Soup',
-        description: 'A hearty soup simmered with walnuts, black beans and pork ribs.',
-        image: `${DISH_DIR}/Mind Boosting Walnut Black Bean Pork Ribs Soup.jpg`,
-      },
-      {
-        name: 'Noodles',
-        description: 'Wok-fried noodles with vegetables, a filling meal for busy days.',
-        image: `${DISH_DIR}/Noodles.jpg`,
-      },
-    ],
-    articles: [
-      article('5-tasty-chinese-confinement-meals-to-boost-your-energy', '5 Tasty Chinese Confinement Meals to Boost Your Energy'),
-      article('five-tips-for-a-smooth-confinement', 'Five Tips for a Smooth Confinement'),
-    ],
-  },
-  {
-    id: 'digestive-wellbeing',
-    title: 'Digestive Wellbeing',
+    title: 'Supporting Digestion',
     icon: 'digestive',
-    summary: 'Gentle, easy-to-digest dishes to support a happy and comfortable tummy.',
+    summary: 'A traditional approach to supporting digestion and the processing of nourishment.',
     ingredients: [
-      ingredient('Ginger', 'Fresh Ginger Root with Sliced Pieces'),
-      ingredient('Lemongrass', 'Fresh Lemongrass Bundle and Slices'),
-      ingredient('Vegetables', 'Fresh Vegetable Still Life'),
+      { name: 'Chinese yam (山药)' },
+      { name: 'Lotus seeds (莲子)' },
+      { name: 'Dried tangerine peel (陈皮)' },
     ],
     dishes: [
       {
-        name: 'Lemongrass Chicken Soup',
-        description: 'A light, fragrant soup that is gentle on the stomach.',
-        image: `${DISH_DIR}/Lemongrass Chicken Soup.jpg`,
+        name: 'Chinese Yam Carrot Chicken Soup (山药红萝卜鸡汤)',
+        description: 'A chicken soup prepared with Chinese yam and carrot.',
+        image: '/dishes/OneDrive_1_9-24-2026/IMG_0170_Chicken Soup.jpg',
       },
       {
-        name: 'Seasonal Vegetables',
-        description: 'Lightly cooked greens with ginger, served alongside your main meal.',
-        image: '/dishes/OneDrive_2_9-24-2026/Veggie.jpg',
+        name: 'Double Boiled Lotus Root, Peanut & Dried Tangerine Peel Pork Rib Soup (莲藕花生排骨汤)',
+        description: 'A double-boiled pork rib soup with lotus root, peanuts and dried tangerine peel.',
+        image: `${DISH_DIR}/He Shou Wu Pork Rib Soup.jpg`,
       },
     ],
     articles: [
       article('why-we-add-alchmey-fibre-for-rice-to-our-fragrant-white-rice', 'Why do we add Alchemy Fibre™ for Rice to our Fragrant White Rice?'),
-      article('food-to-avoid-during-confinement', 'Food to Avoid During Confinement'),
+      article('revitalise-your-body-with-28-days-of-confinement-soup', 'Revitalise Your Body with 28 Days of Confinement Soup'),
+    ],
+  },
+  {
+    id: 'digestive-wellbeing',
+    title: 'Traditional Warming Nourishment',
+    icon: 'warming',
+    summary: 'A traditional approach to warming the digestive centre and addressing TCM Cold patterns.',
+    ingredients: [
+      ingredient('Ginger (姜)', 'Fresh Ginger Root with Sliced Pieces'),
+      { name: 'Peppercorn (胡椒)' },
+      { name: 'Garlic (蒜)' },
+    ],
+    dishes: [
+      {
+        name: 'Steamed Royal Chicken with Ginger Garlic Sauce (姜蒜蒸豪宫鸡腿)',
+        description: 'Steamed chicken served with ginger and garlic sauce.',
+        image: `${DISH_DIR}/Baked Herbal Chicken.jpg`,
+      },
+      {
+        name: 'Pig’s Trotter with Ginger, Vinegar and Egg (猪脚醋)',
+        description: 'Pig’s trotter prepared with ginger, vinegar and egg; peppercorn is associated with traditional warming nourishment.',
+        image: `${DISH_DIR}/Pigs_Trotter_with_Ginger_Vinegar_and_Egg.jpg`,
+      },
+    ],
+    articles: [
+      article('benefits-of-red-dates-tea-for-confinement-mothers', 'What Are The Benefits of Red Dates Tea for Confinement Mothers'),
+      article('what-is-the-benefit-of-pig-trotter', 'What is the Benefit of Pig Trotter'),
     ],
   },
   {
