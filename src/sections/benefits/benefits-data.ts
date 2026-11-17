@@ -12,7 +12,8 @@ export type BenefitDish = {
 
 export type BenefitIngredient = {
   name: string;
-  image: string;
+  image?: string;
+  description?: string;
 };
 
 export type BenefitArticle = {
@@ -43,65 +44,6 @@ const ingredient = (name: string, file: string): BenefitIngredient => ({
 const DISH_DIR = '/dishes/OneDrive_3_9-24-2026';
 
 export const benefitCategories: BenefitCategory[] = [
-  {
-    id: 'breastfeeding',
-    title: 'Breastfeeding Nourishment',
-    icon: 'breastfeeding',
-    summary:
-      'Regular meals, nourishing soups and varied ingredients for your breastfeeding journey.',
-    ingredients: [
-      ingredient('Papaya', 'Vibrant Papaya with Glossy Seeds'),
-      ingredient('Fish', 'Raw Fish Fillets on White'),
-      ingredient('Spinach', 'Fresh Dewy Spinach Leaves'),
-    ],
-    dishes: [
-      {
-        name: 'Papaya Fish Soup',
-        description:
-          'A comforting soup with papaya, fish and red dates, simmered to bring out natural flavours.',
-        image: `${DISH_DIR}/Papaya Fish Soup.jpg`,
-      },
-      {
-        name: 'Grilled Salmon with Apple Mirin Sauce',
-        description:
-          'Tender grilled salmon served with a light apple mirin sauce, paired with seasonal vegetables for a balanced meal.',
-        image: `${DISH_DIR}/Grilled Salmon With Apple Mirin Sauce.jpg`,
-      },
-    ],
-    articles: [
-      article('how-to-produce-more-breastmilk', 'How to Produce More Breastmilk'),
-      article('snacks-for-confinement-and-breastfeeding-munchies', 'Snacks for Confinement and Breastfeeding Munchies'),
-      article('why-papaya-fish-soup-is-good-for-confinement-mothers', 'Why Papaya Fish Soup Is Good For Confinement Mothers'),
-    ],
-  },
-  {
-    id: 'postpartum-recovery',
-    title: 'Postpartum Recovery',
-    icon: 'recovery',
-    summary: 'Wholesome ingredients and balanced meals to support your recovery after birth.',
-    ingredients: [
-      ingredient('Ginger', 'Fresh Ginger Root with Sliced Pieces'),
-      ingredient('Red dates', 'Glossy Red Jujubes with Cut Half'),
-      ingredient('Black fungus', 'Glossy Black Wood Ear Mushrooms'),
-    ],
-    dishes: [
-      {
-        name: 'Pig’s Trotter with Ginger, Vinegar & Egg',
-        description: 'A traditional confinement dish prepared with ginger and black vinegar.',
-        image: `${DISH_DIR}/Pigs_Trotter_with_Ginger_Vinegar_and_Egg.jpg`,
-      },
-      {
-        name: 'Baked Herbal Chicken',
-        description: 'Tender chicken baked with herbs for a warm, satisfying meal.',
-        image: `${DISH_DIR}/Baked Herbal Chicken.jpg`,
-      },
-    ],
-    articles: [
-      article('the-science-behind-confinement-food', 'The Science Behind Confinement Food: How It Can Improve Your Postpartum Recovery'),
-      article('your-first-week-of-confinement-tips-for-new-moms', 'Your First Week of Confinement: Tips for New Moms'),
-      article('confinement-food-planning-natural-vs-c-section-births', 'Confinement Food Planning: Natural vs. C-Section Births'),
-    ],
-  },
   {
     id: 'daily-energy',
     title: 'Daily Energy & Nourishment',
@@ -183,6 +125,60 @@ export const benefitCategories: BenefitCategory[] = [
       article('revitalise-your-body-with-28-days-of-confinement-soup', 'Revitalise Your Body with 28 Days of Confinement Soup'),
       article('benefits-of-red-dates-tea-for-confinement-mothers', 'What Are The Benefits of Red Dates Tea for Confinement Mothers'),
       article('how-much-dom-to-drink-during-confinement', 'How Much DOM to Drink During Confinement'),
+    ],
+  },
+  {
+    id: 'replenishing-qi',
+    title: 'Replenishing Qi',
+    icon: 'qi',
+    summary: 'A traditional approach to replenishing vitality after childbirth.',
+    ingredients: [
+      ingredient('Huang Qi (黄芪)', 'Huang Qi'),
+      ingredient('Dang Shen (党参)', 'Dang Shen'),
+      ingredient('Ginseng (人参)', 'Ginseng Roots and Sliced Discs'),
+    ],
+    dishes: [
+      {
+        name: 'Huang Qi Dang Shen Chicken Soup (黄芪党参鸡汤)',
+        description: 'A chicken soup featuring Huang Qi and Dang Shen, inspired by traditional TCM food practices.',
+        image: '/dishes/OneDrive_2_9-24-2026/GinsengChicken.jpg',
+      },
+      {
+        name: 'Ginseng Barramundi Fillet Soup (人参鱼片汤)',
+        description: 'A fish soup pairing barramundi with ginseng in a traditional nourishing dish.',
+        image: '/dishes/OneDrive_4_9-24-2026/Fish Soup.jpg',
+      },
+    ],
+    articles: [
+      article('exploring-the-role-of-tcm-in-confinement', 'Exploring the Role of TCM (Traditional Chinese Medicine) in Confinement'),
+      article('5-tasty-chinese-confinement-meals-to-boost-your-energy', '5 Tasty Chinese Confinement Meals to Boost Your Energy'),
+    ],
+  },
+  {
+    id: 'nourishing-blood',
+    title: 'Nourishing Blood',
+    icon: 'blood',
+    summary: 'A traditional approach to nourishing Blood after childbirth.',
+    ingredients: [
+      { name: 'Dang Gui (当归)' },
+      { name: 'Shu Di Huang (熟地黄)' },
+      { name: 'Bai Shao (白芍)' },
+    ],
+    dishes: [
+      {
+        name: 'Four Herbs Snow Fungus Chicken Soup (四物银耳鸡汤)',
+        description: 'The Chinese name identifies Si Wu. The recipe’s classical formula has not been verified.',
+        image: '/dishes/OneDrive_1_9-24-2026/Snow Fungus.png',
+      },
+      {
+        name: 'Double Strength Ba Zhen Black Chicken Soup (双倍上品八珍黑鸡汤)',
+        description: 'Classical Ba Zhen traditionally includes all three herbs; the kitchen recipe has not been verified.',
+        image: `${DISH_DIR}/Nourishing_and_Beautifying_Black_Chicken_Soup.jpg`,
+      },
+    ],
+    articles: [
+      article('5-tasty-chinese-confinement-meals-to-boost-your-energy', '5 Tasty Chinese Confinement Meals to Boost Your Energy'),
+      article('benefits-of-red-dates-tea-for-confinement-mothers', 'What Are The Benefits of Red Dates Tea for Confinement Mothers'),
     ],
   },
   {

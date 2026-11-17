@@ -91,12 +91,19 @@ export function RecoveryFaq() {
 
               <AccordionDetails sx={{ p: 0 }}>
                 <Box sx={{ px: { xs: 2, md: 2.25 }, pt: 0, pb: 2.25 }}>
-                  <Typography
-                    color="text.secondary"
-                    sx={{ lineHeight: 1.8, fontSize: { xs: '0.98rem', md: '1rem' } }}
-                  >
-                    {faq.answer}
-                  </Typography>
+                  {faq.answer.map((paragraph, index) => (
+                    <Typography
+                      key={`${faq.question}-${index}`}
+                      color="text.secondary"
+                      sx={{
+                        lineHeight: 1.8,
+                        fontSize: { xs: '0.98rem', md: '1rem' },
+                        mb: index < faq.answer.length - 1 ? 1.5 : 0,
+                      }}
+                    >
+                      {paragraph}
+                    </Typography>
+                  ))}
                 </Box>
               </AccordionDetails>
             </Accordion>

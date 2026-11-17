@@ -32,32 +32,37 @@ export const RECOVERY_BENEFITS: { icon: RecoveryIconName; title: string; descrip
   },
 ];
 
-export const RECOVERY_MEALS_NOTE = 'Illustrative dishes. Recovery menu to be confirmed.';
+export const RECOVERY_MEALS_NOTE = 'Illustrative dishes. Please confirm your dietary requirements with your healthcare team.';
 
-export const RECOVERY_MEALS: { name: string; image: string }[] = [
-  { name: 'Fish soup', image: '/dishes/OneDrive_3_9-24-2026/Papaya Fish Soup.jpg' },
-  { name: 'Chicken soup', image: '/dishes/OneDrive_3_9-24-2026/Lemongrass Chicken Soup.jpg' },
-  { name: 'Cooked vegetables', image: '/dishes/OneDrive_2_9-24-2026/Veggie.jpg' },
+export const RECOVERY_MEALS: {
+  name: string;
+  description: string;
+  chineseName: string;
+  chineseDescription: string;
+  image: string;
+}[] = [
+  {
+    name: 'Sheng Yu Fillet with Spring Onion and Ginger',
+    description: 'Fish fillets prepared with spring onion and ginger, providing protein as part of a balanced diet during recovery.',
+    chineseName: '葱姜炒生鱼片',
+    chineseDescription: '生鱼片搭配青葱与姜丝，提供蛋白质，为术后恢复期间的均衡饮食增添营养。',
+    image: '/dishes/OneDrive_2_9-24-2026/Sheng Yu Fillet with Spring Onion and Giner.png',
+  },
+  {
+    name: 'Braised Pork Rib with Tofu & Shimeji Mushroom',
+    description: 'Braised pork ribs and tofu bring together animal and plant protein for nourishment during recovery.',
+    chineseName: '豆腐焖排骨与日本菇',
+    chineseDescription: '排骨搭配豆腐与日本菇，结合动物与植物蛋白质，为恢复期间提供日常营养。',
+    image: '/dishes/OneDrive_2_9-24-2026/Braised_Pork_Rib_with_Tofu.png',
+  },
+  {
+    name: 'Salmon Tofu Patty',
+    description: 'A salmon and tofu patty that adds protein and variety to everyday meals during recovery.',
+    chineseName: '香煎三文鱼豆腐饼',
+    chineseDescription: '三文鱼与豆腐制成香煎饼，为恢复期间的日常膳食增添蛋白质与变化。',
+    image: '/dishes/OneDrive_2_9-24-2026/SalmonTofu.png',
+  },
 ];
-
-export const RECOVERY_STEPS: { title: string; description: string }[] = [
-  {
-    title: 'Check your discharge diet',
-    description:
-      'Follow your doctor or dietitian’s advice and understand any dietary requirements.',
-  },
-  {
-    title: 'Discuss your requirements with us',
-    description:
-      'Let us know your preferences and any dietary restrictions so we can advise on suitable options.',
-  },
-  {
-    title: 'Confirm delivery arrangements',
-    description: 'We will finalise your meal options, delivery schedule and other details with you.',
-  },
-];
-
-export const RECOVERY_STEPS_NOTE = 'Menu availability and dietary requests are subject to confirmation.';
 
 export const RECOVERY_CHECKLIST_TITLE = 'Preparation checklist';
 export const RECOVERY_CHECKLIST: string[] = [
@@ -68,20 +73,86 @@ export const RECOVERY_CHECKLIST: string[] = [
   'Speak with our team to confirm suitable meal options',
 ];
 
-export const RECOVERY_FAQS: { question: string; answer: string }[] = [
+export const RECOVERY_FAQS: { question: string; answer: string[] }[] = [
   {
-    question: 'Can I have these meals after any operation?',
-    answer:
-      'Dietary needs vary. Follow your doctor or dietitian’s advice and contact our team before ordering.',
+    question: 'What is the difference between post-surgery recovery meals and postpartum recovery meals?',
+    answer: [
+        'Post-surgery recovery meals provide nourishment and convenience while you recover from an operation. Postpartum recovery meals are planned for mothers recovering after childbirth and may also reflect confinement traditions and breastfeeding needs.',
+        'Your dietary requirements may differ depending on your procedure and your healthcare team’s advice. We offer menu customisation options, including no chicken and eggs, no alcohol, and no papaya fish soup. Let our team know your requirements before ordering so we can confirm the available arrangements.',
+      ],
   },
   {
-    question: 'Can you accommodate dietary restrictions?',
-    answer:
-      'Tell us about your restrictions and we will let you know what we can and cannot accommodate. Your care team’s instructions always come first.',
+    question: 'Who are these recovery meals suitable for?',
+    answer: [
+        'Our recovery meals are intended for adults recovering at home who have been cleared by their healthcare team to eat a regular diet. They can also be arranged by family members or caregivers who would like help with daily meal preparation.',
+        'If you have been prescribed a special diet, please contact us before ordering. '
+      ],
   },
   {
-    question: 'Can I arrange meals for a family member?',
-    answer:
-      'Yes. You can arrange meals for a family member. Contact our team with their details and delivery address.',
+    question: 'How can these meals support my recovery?',
+    answer: ['Eating enough and having a varied diet are important during recovery. Our meals offer a convenient way to have food prepared and delivered while you rest.',
+             'Protein-containing dishes can contribute to your nutritional needs, but the meals are not a medical treatment or a guarantee of faster healing. ',
+      ],  
+  },
+  { 
+    question: 'Can I customise my meals?',
+    answer: ['Yes. We offer options without chicken and eggs, without alcohol, and without papaya fish soup. ',
+             'Please share your requirements before placing an order. Our team will confirm the available substitutions and any limitations. Other ingredient requests are subject to confirmation.  ',
+    ]
+  },
+  {
+    question: 'Are the meals suitable after every type of surgery?',
+    answer: [
+      'Dietary needs vary by procedure and stage of recovery. Some patients may need liquids, puréed food, soft meals or a low-fibre diet before returning to regular meals.',
+      'Please follow your surgeon’s or dietitian’s instructions and check with our team whether we can accommodate your requirements.',
+    ],
+  },
+  {
+    question: 'Do the meals contain Chinese herbs or cooking alcohol?',
+    answer: [
+      'Some dishes in our wider confinement menu contain Chinese herbs or cooking alcohol. Please select the no-alcohol option if required and tell us about any restrictions on herbal ingredients.',
+      'Our team will check the relevant dishes before confirming your order. Herbal ingredients should be reviewed with your healthcare team if you are taking medication or have been advised to avoid them.',
+    ],
+  },
+  {
+    question: 'Can you accommodate food allergies or medical dietary requirements?',
+    answer: [
+      'Please tell us about any allergies, ingredient restrictions or prescribed dietary requirements before ordering.',
+      'Our team will confirm whether we can fulfil your request. Removing an ingredient does not guarantee that a meal is free from cross-contact, and we may be unable to accommodate certain requirements.',
+    ],
+  },
+  {
+    question: 'When can I start having recovery meals?',
+    answer: [
+      'You can consider meal delivery once your healthcare team has confirmed that you can eat the type of food provided.',
+      'Contact us before your planned discharge where possible, so we can check availability and coordinate your preferred delivery start date.',
+    ],
+  },
+  {
+    question: 'How long should I order recovery meals for?',
+    answer: [
+      'The length of recovery differs from person to person. You may want meals while you need help with cooking or until you feel ready to manage your usual routine.',
+      'Our team can explain the available package durations. Your healthcare team should advise you on any ongoing nutritional needs.',
+    ],
+  },
+  {
+    question: 'Can I order meals for a family member or friend?',
+    answer: [
+      'Yes. Please provide the recipient’s delivery details and confirm their dietary requirements with them before ordering. If they have a prescribed diet, ask them or their caregiver to check the meal options with their healthcare team first.',
+    ],
+  },
+  {
+    question: 'Can I view the menu before ordering?',
+    answer: [
+      'Yes. You can browse our menu to see the types of dishes we prepare.',
+      'Contact our team to confirm which dishes and substitutions are available for your recovery-meal arrangement, particularly if you require no chicken and eggs, no alcohol, or no papaya fish soup.',
+    ],
+  },
+  {
+    question: 'How do I place an order?',
+    answer: [
+      'Speak to our team about your preferred start date, delivery address, package duration and dietary requirements.',
+      'We will confirm availability, menu arrangements, pricing and delivery details before you proceed with your order.',
+    ],
   },
 ];

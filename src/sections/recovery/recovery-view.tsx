@@ -22,12 +22,10 @@ import { RecoveryFaq } from './recovery-faq';
 import { RecoveryIcon } from './recovery-icons';
 import {
   RECOVERY_MEALS,
-  RECOVERY_STEPS,
   RECOVERY_NOTICE,
   RECOVERY_BENEFITS,
   RECOVERY_CHECKLIST,
   RECOVERY_MEALS_NOTE,
-  RECOVERY_STEPS_NOTE,
   RECOVERY_WHATSAPP_URL,
   RECOVERY_CHECKLIST_TITLE,
 } from './recovery-data';
@@ -258,9 +256,16 @@ export function RecoveryView() {
             {RECOVERY_MEALS.map((meal) => (
               <Box
                 key={meal.name}
-                sx={{ borderRadius: 2, overflow: 'hidden', bgcolor: PANEL_BG }}
+                sx={{
+                  borderRadius: 3,
+                  overflow: 'hidden',
+                  bgcolor: 'background.paper',
+                  border: '1px solid',
+                  borderColor: 'divider',
+                  boxShadow: '0 8px 24px rgba(15, 23, 42, 0.06)',
+                }}
               >
-                <Box sx={{ position: 'relative', aspectRatio: '16 / 10' }}>
+                <Box sx={{ position: 'relative', aspectRatio: '1 / 1' }}>
                   <Image
                     fill
                     alt={meal.name}
@@ -269,70 +274,28 @@ export function RecoveryView() {
                     style={{ objectFit: 'cover' }}
                   />
                 </Box>
-                <Typography variant="subtitle2" sx={{ py: 1.5, textAlign: 'center' }}>
-                  {meal.name}
-                </Typography>
+                <Stack spacing={0.75} sx={{ p: { xs: 2, md: 2.25 } }}>
+                  <Typography variant="subtitle1" sx={{ fontWeight: 700, lineHeight: 1.35 }}>
+                    {meal.name}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>
+                    {meal.description}
+                  </Typography>
+                  <Typography
+                    variant="subtitle2"
+                    sx={{ color: 'primary.main', fontWeight: 700, pt: 0.5 }}
+                  >
+                    {meal.chineseName}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>
+                    {meal.chineseDescription}
+                  </Typography>
+                </Stack>
               </Box>
             ))}
           </Box>
         </Box>
 
-        <Box component="section" sx={sectionSx}>
-          <SectionTitle title="Before arranging your meals" />
-          <Box
-            sx={{
-              display: 'grid',
-              gap: { xs: 3, md: 0 },
-              gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
-            }}
-          >
-            {RECOVERY_STEPS.map((step, index) => (
-              <Stack
-                key={step.title}
-                direction="row"
-                spacing={2}
-                alignItems="flex-start"
-                sx={{
-                  px: { md: 3 },
-                  ...(index > 0 && {
-                    borderLeft: { md: '1px solid' },
-                    borderColor: { md: 'divider' },
-                  }),
-                }}
-              >
-                <Box
-                  sx={{
-                    width: 52,
-                    height: 52,
-                    flexShrink: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    borderRadius: '50%',
-                    bgcolor: PANEL_BG,
-                    color: 'primary.main',
-                    typography: 'h4',
-                  }}
-                >
-                  {index + 1}
-                </Box>
-                <Box>
-                  <Typography variant="subtitle1">{step.title}</Typography>
-                  <Typography variant="body2" color="text.secondary">
-                    {step.description}
-                  </Typography>
-                </Box>
-              </Stack>
-            ))}
-          </Box>
-          <Typography
-            variant="caption"
-            color="text.secondary"
-            sx={{ display: 'block', textAlign: 'center', mt: 3 }}
-          >
-            {RECOVERY_STEPS_NOTE}
-          </Typography>
-        </Box>
 
         <Box component="section" sx={sectionSx}>
           <ChecklistBanner />

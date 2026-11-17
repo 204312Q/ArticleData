@@ -10,7 +10,6 @@ import Card from '@mui/material/Card';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import Collapse from '@mui/material/Collapse';
 import Container from '@mui/material/Container';
 import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
@@ -60,19 +59,30 @@ function IngredientTiles({
               bgcolor: 'common.white',
               border: '1px solid',
               borderColor: 'divider',
+              display: 'grid',
+              placeItems: 'center',
             }}
           >
-            <Image
-              fill
-              alt={item.name}
-              src={item.image}
-              sizes={`${size}px`}
-              style={{ objectFit: 'cover' }}
-            />
+            {item.image ? (
+              <Image
+                fill
+                alt={item.name}
+                src={item.image}
+                sizes={`${size}px`}
+                style={{ objectFit: 'cover' }}
+              />
+            ) : (
+              <BenefitIcon name="traditional" sx={{ color: 'primary.main', width: 30, height: 30 }} />
+            )}
           </Box>
           <Typography variant="caption" sx={{ textAlign: 'center', lineHeight: 1.2 }}>
             {item.name}
           </Typography>
+          {item.description && (
+            <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center' }}>
+              {item.description}
+            </Typography>
+          )}
         </Stack>
       ))}
     </Stack>
@@ -102,10 +112,7 @@ function ArticleLinks({ articles }: { articles: BenefitArticle[] }) {
 export function BenefitsView() {
   const [activeId, setActiveId] = useState(benefitCategories[0].id);
   const panelRef = useRef<HTMLDivElement>(null);
-  const [openId, setOpenId] = useState<string | null>(null);
-
   const active = benefitCategories.find((c) => c.id === activeId) ?? benefitCategories[0];
-  const others = benefitCategories.filter((c) => c.id !== activeId);
 
   return (
     <>
@@ -172,7 +179,7 @@ export function BenefitsView() {
             mt: 4,
             p: { xs: 2, md: 3 },
             borderRadius: 3,
-            bgcolor: '#FDE8EC',
+            bgcolor: 'common.white',
             scrollMarginTop: { xs: 80, md: 0 },
           }}
         >
@@ -262,87 +269,6 @@ export function BenefitsView() {
           </Stack>
         </Box>
 
-        {/* Other categories */}
-        <Typography variant="h4" sx={{ mt: 6, mb: 2 }}>
-          Discover more ways to nourish
-        </Typography>
-
-        <Stack spacing={1.5}>
-          {others.map((cat) => {
-            const open = openId === cat.id;
-            return (
-              <Box
-                key={cat.id}
-                sx={{
-                  borderRadius: 1.5,
-                  border: '1px solid',
-                  borderColor: 'divider',
-                  overflow: 'hidden',
-                }}
-              >
-                <ButtonBase
-                  aria-expanded={open}
-                  onClick={() => setOpenId(open ? null : cat.id)}
-                  sx={{ p: 2, gap: 2, width: 1, textAlign: 'left', justifyContent: 'flex-start' }}
-                >
-                  <BenefitIcon
-                    name={cat.icon}
-                    sx={{ width: 28, height: 28, color: 'primary.main', flexShrink: 0 }}
-                  />
-                  <Typography variant="subtitle1" sx={{ minWidth: { md: 240 } }}>
-                    {cat.title}
-                  </Typography>
-                  <Typography
-                    variant="body2"
-                    color="text.secondary"
-                    sx={{ flexGrow: 1, display: { xs: 'none', md: 'block' } }}
-                  >
-                    {cat.summary}
-                  </Typography>
-                  <Iconify
-                    icon="eva:arrow-ios-downward-fill"
-                    sx={{
-                      ml: 'auto',
-                      color: 'primary.main',
-                      flexShrink: 0,
-                      transition: 'transform 0.2s',
-                      transform: open ? 'rotate(180deg)' : 'none',
-                    }}
-                  />
-                </ButtonBase>
-
-                <Collapse in={open} unmountOnExit>
-                  <Stack spacing={2} sx={{ px: 2, pb: 2 }}>
-                    <Typography
-                      variant="body2"
-                      color="text.secondary"
-                      sx={{ display: { md: 'none' } }}
-                    >
-                      {cat.summary}
-                    </Typography>
-                    <Stack spacing={1}>
-                      <Typography variant="subtitle2">Key ingredients</Typography>
-                      <IngredientTiles ingredients={cat.ingredients} size={56} />
-                    </Stack>
-                    <ArticleLinks articles={cat.articles} />
-                    <Button
-                      size="small"
-                      color="primary"
-                      sx={{ alignSelf: 'flex-start' }}
-                      onClick={() => {
-                        setActiveId(cat.id);
-                        setOpenId(null);
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                    >
-                      See dishes
-                    </Button>
-                  </Stack>
-                </Collapse>
-              </Box>
-            );
-          })}
-        </Stack>
       </Container>
 
       {/* CTA */}
@@ -411,14 +337,6 @@ export function BenefitsView() {
             <ViewMenuButton />
           </Stack>
         </Box>
-
-        {/* <Typography
-          variant="caption"
-          color="text.secondary"
-          sx={{ display: 'block', mt: 3, textAlign: 'center' }}
-        >
-          {BENEFITS_DISCLAIMER}
-        </Typography> */}
       </Container>
     </>
   );
