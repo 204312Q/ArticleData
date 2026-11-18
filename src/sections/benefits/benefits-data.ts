@@ -100,7 +100,7 @@ export const benefitCategories: BenefitCategory[] = [
     ],
   },
   {
-    id: 'soups-hydration',
+    id: 'moving-blood-and-resolving-stasis',
     title: 'Moving Blood and Resolving Stasis',
     icon: 'circulation',
     summary: 'A traditional approach to moving Blood and addressing what TCM describes as stasis.',
@@ -180,7 +180,7 @@ export const benefitCategories: BenefitCategory[] = [
     ],
   },
   {
-    id: 'traditional',
+    id: 'breastfeeding-nourishment',
     title: 'Breastfeeding Nourishment',
     icon: 'breastfeeding',
     summary: 'Traditional dietary nourishment during breastfeeding, without a guaranteed effect on milk supply.',
