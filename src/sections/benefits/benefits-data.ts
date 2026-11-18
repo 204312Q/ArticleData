@@ -1,4 +1,4 @@
-import type { BenefitIconName } from './benefits-icons';
+﻿import type { BenefitIconName } from './benefits-icons';
 
 import { paths } from 'src/routes/paths';
 
@@ -36,23 +36,24 @@ const article = (slug: string, label: string): BenefitArticle => ({
   href: paths.post.details(slug),
 });
 
-const ingredient = (name: string, file: string): BenefitIngredient => ({
+const ingredient = (name: string, file: string, description?: string): BenefitIngredient => ({
   name,
   image: `/dishes/Benefits/${file}.png`,
+  ...(description ? { description } : {}),
 });
 
 const DISH_DIR = '/dishes/OneDrive_3_9-24-2026';
 
 export const benefitCategories: BenefitCategory[] = [
   {
-    id: 'daily-energy',
+    id: 'supporting-digestion',
     title: 'Supporting Digestion',
     icon: 'digestive',
     summary: 'A traditional approach to supporting digestion and the processing of nourishment.',
     ingredients: [
-      { name: 'Chinese yam (山药)' },
-      { name: 'Lotus seeds (莲子)' },
-      { name: 'Dried tangerine peel (陈皮)' },
+      ingredient('Chinese yam (山药)', 'Chinese Yam'),
+      ingredient('Lotus seeds (莲子)', 'Lotus seeds'),
+      ingredient('Dried tangerine peel (陈皮)', 'Dried tangerine peel'),
     ],
     dishes: [
       {
@@ -72,14 +73,14 @@ export const benefitCategories: BenefitCategory[] = [
     ],
   },
   {
-    id: 'digestive-wellbeing',
+    id: 'traditional-warming-nourishment',
     title: 'Traditional Warming Nourishment',
     icon: 'warming',
     summary: 'A traditional approach to warming the digestive centre and addressing TCM Cold patterns.',
     ingredients: [
       ingredient('Ginger (姜)', 'Fresh Ginger Root with Sliced Pieces'),
-      { name: 'Peppercorn (胡椒)' },
-      { name: 'Garlic (蒜)' },
+      ingredient('Peppercorn (胡椒)', 'peppercorn'),
+      ingredient('Garlic (蒜)', 'garlic'),
     ],
     dishes: [
       {
@@ -100,30 +101,28 @@ export const benefitCategories: BenefitCategory[] = [
   },
   {
     id: 'soups-hydration',
-    title: 'Soups & Hydration',
-    icon: 'soups',
-    summary: 'Nourishing soups and hydrating drinks to keep you well-nourished.',
+    title: 'Moving Blood and Resolving Stasis',
+    icon: 'circulation',
+    summary: 'A traditional approach to moving Blood and addressing what TCM describes as stasis.',
     ingredients: [
-      ingredient('Red dates', 'Glossy Red Jujubes with Cut Half'),
-      ingredient('Cordyceps', 'Golden Cordyceps Fungi Pile'),
-      ingredient('Black chicken', 'Raw Black Silkie Chicken Close-Up'),
+      ingredient('Chuan Xiong (川芎)', 'Chuan Xiong', 'Traditionally moves Qi and Blood.'),
+      ingredient('Turmeric (姜黄)', 'turmeric', 'Traditionally associated with moving Blood and Qi.'),
+      ingredient('Dang Gui (当归)', 'Dang Gui', 'Traditionally nourishes and moves Blood; confirm its presence in your herbal blends.'),
     ],
     dishes: [
       {
-        name: 'Nourishing & Beautifying Black Chicken Soup',
-        description: 'A slow-simmered black chicken soup with traditional ingredients.',
-        image: `${DISH_DIR}/Nourishing_and_Beautifying_Black_Chicken_Soup.jpg`,
+        name: 'Sheng Yu Fillet with Herbal Chuan Xiong Sauce (川芎药材炒生鱼片)',
+        description: 'Day 22, lunch. Explicitly names Chuan Xiong.',
+        image: '/dishes/OneDrive_2_9-24-2026/Sheng Yu Fillet with Spring Onion and Giner.png',
       },
       {
-        name: 'Red Date Tea',
-        description: 'A warm, lightly sweet tea to sip throughout the day.',
-        image: `${DISH_DIR}/Red Date Tea.jpg`,
+        name: 'Stir Fried Lady Finger with Turmeric and Egg (黄姜炒秋葵与蛋)',
+        description: 'Day 23, dinner. Explicitly contains turmeric.',
+        image: '/dishes/OneDrive_2_9-24-2026/Veggie.jpg',
       },
     ],
     articles: [
-      article('revitalise-your-body-with-28-days-of-confinement-soup', 'Revitalise Your Body with 28 Days of Confinement Soup'),
-      article('benefits-of-red-dates-tea-for-confinement-mothers', 'What Are The Benefits of Red Dates Tea for Confinement Mothers'),
-      article('how-much-dom-to-drink-during-confinement', 'How Much DOM to Drink During Confinement'),
+      article('exploring-the-role-of-tcm-in-confinement', 'Exploring the Role of TCM (Traditional Chinese Medicine) in Confinement'),
     ],
   },
   {
@@ -159,9 +158,9 @@ export const benefitCategories: BenefitCategory[] = [
     icon: 'blood',
     summary: 'A traditional approach to nourishing Blood after childbirth.',
     ingredients: [
-      { name: 'Dang Gui (当归)' },
-      { name: 'Shu Di Huang (熟地黄)' },
-      { name: 'Bai Shao (白芍)' },
+      ingredient('Dang Gui (当归)', 'Dang Gui'),
+      ingredient('Shu Di Huang (熟地黄)', 'Shu Di Huang'),
+      ingredient('Bai Shao (白芍)', 'Bai Shao'),
     ],
     dishes: [
       {
@@ -182,30 +181,31 @@ export const benefitCategories: BenefitCategory[] = [
   },
   {
     id: 'traditional',
-    title: 'Traditional Confinement Nourishment',
-    icon: 'traditional',
-    summary: 'Time-honoured ingredients and dishes inspired by traditional confinement practices.',
+    title: 'Breastfeeding Nourishment',
+    icon: 'breastfeeding',
+    summary: 'Traditional dietary nourishment during breastfeeding, without a guaranteed effect on milk supply.',
     ingredients: [
-      ingredient('Ginseng', 'Ginseng Roots and Sliced Discs'),
-      ingredient('He shou wu', 'He Shou Wu Root Slices'),
-      ingredient('Sesame oil', 'Sesame Oil and Seeds Still Life'),
+      ingredient('Papaya (木瓜)', 'Vibrant Papaya with Glossy Seeds'),
+      ingredient('Fish (鱼)', 'Raw Fish Fillets on White', 'Appears with papaya in traditional breastfeeding soups.'),
+      ingredient('Peanuts (花生)', 'peanuts', 'Appears in traditional breastfeeding soups, including peanut and pork trotter preparations.'),
     ],
     dishes: [
       {
-        name: 'He Shou Wu Pork Rib Soup',
-        description: 'A traditional herbal soup prepared the classic way.',
-        image: `${DISH_DIR}/He Shou Wu Pork Rib Soup.jpg`,
+        name: 'Milk Boosting Fish and Papaya Soup (木瓜鱼汤)',
+        description: 'Day 2, lunch; also appears on other days. Explicitly contains fish and papaya; the dish title is reproduced from the menu.',
+        image: `${DISH_DIR}/Papaya Fish Soup.jpg`,
       },
       {
-        name: 'Immunity Boosting Cordyceps Militaris Chicken Soup',
-        description: 'Chicken soup simmered with cordyceps militaris.',
-        image: `${DISH_DIR}/Immunity Boosting Cordyceps Militaris Chicken Soup.jpg`,
+        name: 'Double Boiled Lotus Root, Peanut & Dried Tangerine Peel Pork Rib Soup (莲藕花生排骨汤)',
+        description: 'Day 17, dinner. Explicitly contains peanuts.',
+        image: `${DISH_DIR}/He Shou Wu Pork Rib Soup.jpg`,
       },
     ],
     articles: [
-      article('traditional-chinese-confinement-practices', 'Traditional Chinese Confinement Practices'),
-      article('exploring-the-role-of-tcm-in-confinement', 'Exploring the Role of TCM (Traditional Chinese Medicine) in Confinement'),
-      article('what-is-the-benefit-of-pig-trotter', 'What is the Benefit of Pig Trotter'),
+      article('why-papaya-fish-soup-is-good-for-confinement-mothers', 'Why Papaya Fish Soup Is Good For Confinement Mothers'),
+      article('how-to-produce-more-breastmilk', 'How to Produce More Breastmilk'),
     ],
   },
 ];
+
+

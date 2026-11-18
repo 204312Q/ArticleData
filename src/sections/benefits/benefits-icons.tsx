@@ -13,6 +13,7 @@ export type BenefitIconName =
   | 'traditional'
   | 'qi'
   | 'blood'
+  | 'circulation'
   | 'warming'
   | 'article';
 
@@ -47,6 +48,14 @@ const PATHS: Record<BenefitIconName, React.ReactNode> = {
   ),
   qi: <path d="M13 2.5 5 13.5h6l-1 8 8-11h-6l1-8Z" />,
   blood: <path d="M12 2.5C10.5 5.4 5 11.2 5 15.2a7 7 0 0 0 14 0c0-4-5.5-9.8-7-12.7Z" />,
+  circulation: (
+    <>
+      <path d="M20 11a8 8 0 0 0-13.7-5.7L4 7.5" />
+      <path d="M4 4.5v3h3" />
+      <path d="M4 13a8 8 0 0 0 13.7 5.7l2.3-2.2" />
+      <path d="M20 19.5v-3h-3" />
+    </>
+  ),
   warming: <path d="M12 22a7 7 0 0 0 7-7c0-3.5-2.5-5.5-4-7.5-.5 2-1.5 3-2.5 3.5C12.5 7.5 11 4.5 8 2c.5 4-1 6-3 9a7 7 0 0 0 7 11Z" />,
   article: (
     <>

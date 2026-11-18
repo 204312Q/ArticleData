@@ -78,11 +78,6 @@ function IngredientTiles({
           <Typography variant="caption" sx={{ textAlign: 'center', lineHeight: 1.2 }}>
             {item.name}
           </Typography>
-          {item.description && (
-            <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center' }}>
-              {item.description}
-            </Typography>
-          )}
         </Stack>
       ))}
     </Stack>
@@ -148,7 +143,9 @@ export function BenefitsView() {
                 }}
                 sx={{
                   gap: { xs: 1, sm: 2 },
-                  py: { xs: 1.5, sm: 2 },
+                  minHeight: { xs: 72, sm: 66 },
+                  boxSizing: 'border-box',
+                  py: { xs: 1.5, sm: 1.5 },
                   px: { xs: 1.5, sm: 3 },
                   borderRadius: 1.5,
                   border: '1px solid',
@@ -158,7 +155,7 @@ export function BenefitsView() {
                   textAlign: { xs: 'center', sm: 'left' },
                   typography: { xs: 'subtitle2', sm: 'subtitle1' },
                   color: selected ? 'common.white' : 'primary.main',
-                  bgcolor: selected ? 'primary.main' : 'common.white',
+                  bgcolor: selected ? '#F27B96' : 'common.white',
                 }}
               >
                 <BenefitIcon
@@ -179,7 +176,7 @@ export function BenefitsView() {
             mt: 4,
             p: { xs: 2, md: 3 },
             borderRadius: 3,
-            bgcolor: 'common.white',
+            bgcolor: '#FCE8ED',
             scrollMarginTop: { xs: 80, md: 0 },
           }}
         >
