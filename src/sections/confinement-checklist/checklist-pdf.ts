@@ -4,11 +4,7 @@ import path from 'path';
 import { readFile } from 'fs/promises';
 import { rgb, PDFDocument, StandardFonts } from 'pdf-lib';
 
-import {
-  CHECKLIST_SECTIONS,
-  CHECKLIST_ITEM_COUNT,
-  USEFUL_DETAIL_FIELDS,
-} from './checklist-data';
+import { CHECKLIST_SECTIONS } from './checklist-data';
 
 // ----------------------------------------------------------------------
 
@@ -18,7 +14,6 @@ import {
 const PAGE_W = 595.28;
 const PAGE_H = 841.89;
 const MARGIN = 36;
-const GAP = 14;
 
 const PRIMARY = rgb(0.91, 0.4, 0.5);
 const PANEL = rgb(0.99, 0.91, 0.925);
@@ -27,7 +22,7 @@ const MUTED = rgb(0.39, 0.43, 0.47);
 const LINE = rgb(0.85, 0.87, 0.89);
 
 const PHONE = '6914 9900';
-const EMAIL = 'confinement@chillipadi.com.sg';
+const WEBSITE = 'www.chillipadiconfinement.com';
 
 // Standard PDF fonts only cover WinAnsi; keep curly quotes readable and
 // replace anything else unsupported so encoding never throws.
@@ -66,8 +61,6 @@ export async function buildChecklistPdf({
     sectionOffsets.push(offset);
     return offset + section.items.length;
   }, 0);
-  const doneCount = done.filter(Boolean).length;
-
   const pdf = await PDFDocument.create();
   pdf.setTitle('Confinement Checklist: Getting Ready for Baby');
   pdf.setAuthor('Chilli Padi Confinement');
@@ -78,213 +71,154 @@ export async function buildChecklistPdf({
 
   // ---- Header band ----
   const headerH = 118;
-  page.drawRectangle({ x: 0, y: PAGE_H - headerH, width: PAGE_W, height: headerH, color: PANEL });
+  page.drawRectangle({ x: 0, y: PAGE_H - headerH, width: PAGE_W, height: headerH, color: rgb(1, 1, 1) });
 
   try {
     const logoBytes = await readFile(path.join(process.cwd(), 'public', 'logo', 'logo-full.png'));
     const logo = await pdf.embedPng(logoBytes);
-    const scaled = logo.scale(38 / logo.height);
+    const scaled = logo.scale(32 / logo.height);
     page.drawImage(logo, {
-      x: MARGIN,
-      y: PAGE_H - MARGIN - scaled.height,
+      x: (PAGE_W - scaled.width) / 2,
+      y: PAGE_H - 14 - scaled.height,
       width: scaled.width,
       height: scaled.height,
     });
   } catch {
     page.drawText('Chilli Padi Confinement', {
-      x: MARGIN,
-      y: PAGE_H - MARGIN - 14,
+      x: (PAGE_W - bold.widthOfTextAtSize('Chilli Padi Confinement', 14)) / 2,
+      y: PAGE_H - 14,
       size: 14,
       font: bold,
       color: PRIMARY,
     });
   }
 
-  page.drawText('FREE PLANNING RESOURCE', {
-    x: MARGIN,
-    y: PAGE_H - 84,
-    size: 8,
-    font: bold,
-    color: PRIMARY,
-  });
-  page.drawText('Getting ready for baby', {
-    x: MARGIN,
-    y: PAGE_H - 106,
-    size: 22,
-    font: bold,
-    color: TEXT,
-  });
-  if (doneCount > 0) {
-    const progress = `${doneCount} of ${CHECKLIST_ITEM_COUNT} done`;
-    page.drawText(progress, {
-      x: PAGE_W - MARGIN - bold.widthOfTextAtSize(progress, 10),
-      y: PAGE_H - 60,
-      size: 10,
-      font: bold,
-      color: PRIMARY,
-    });
-  }
-  const sub = 'Your birth and confinement preparation checklist';
-  page.drawText(sub, {
-    x: PAGE_W - MARGIN - regular.widthOfTextAtSize(sub, 9),
-    y: PAGE_H - 106,
-    size: 9,
-    font: regular,
-    color: MUTED,
-  });
-
-  // ---- Checklist cards (two columns) ----
-  const colW = (PAGE_W - MARGIN * 2 - GAP) / 2;
-  const itemSize = 8.5;
-  const itemLineH = 11.5;
-  const textW = colW - 12 - 16 - 8;
-  let cursorY = PAGE_H - headerH - 24;
-
-  for (let row = 0; row < CHECKLIST_SECTIONS.length; row += 2) {
-    const pair = CHECKLIST_SECTIONS.slice(row, row + 2);
-
-    const laidOut = pair.map((section) => ({
-      section,
-      items: section.items.map((item) => wrap(item, regular, itemSize, textW)),
-    }));
-    const bodyH = (items: string[][]) =>
-      items.reduce((sum, lines) => sum + lines.length * itemLineH + 7, 0) + 6;
-    const rowH = 26 + Math.max(...laidOut.map((card) => bodyH(card.items)));
-
-    laidOut.forEach((card, col) => {
-      const x = MARGIN + col * (colW + GAP);
-      const top = cursorY;
-      const number = row + col + 1;
-
-      page.drawRectangle({
-        x,
-        y: top - rowH,
-        width: colW,
-        height: rowH,
-        borderColor: LINE,
-        borderWidth: 0.75,
-      });
-      page.drawRectangle({ x, y: top - 26, width: colW, height: 26, color: PANEL });
-      page.drawCircle({ x: x + 16, y: top - 13, size: 8, color: PRIMARY });
-      const numStr = String(number);
-      page.drawText(numStr, {
-        x: x + 16 - bold.widthOfTextAtSize(numStr, 8) / 2,
-        y: top - 16,
-        size: 8,
-        font: bold,
-        color: rgb(1, 1, 1),
-      });
-      page.drawText(clean(card.section.title), {
-        x: x + 30,
-        y: top - 16,
-        size: 9.5,
-        font: bold,
-        color: TEXT,
-        maxWidth: colW - 36,
-      });
-
-      let y = top - 26 - 14;
-      card.items.forEach((lines, itemIndex) => {
-        const isDone = done[sectionOffsets[row + col] + itemIndex] === true;
-        page.drawRectangle({
-          x: x + 10,
-          y: y - 7,
-          width: 8,
-          height: 8,
-          borderColor: isDone ? PRIMARY : MUTED,
-          borderWidth: 0.8,
-        });
-        if (isDone) {
-          page.drawLine({
-            start: { x: x + 11.5, y: y - 3.5 },
-            end: { x: x + 13.5, y: y - 5.5 },
-            thickness: 1.4,
-            color: PRIMARY,
-          });
-          page.drawLine({
-            start: { x: x + 13.5, y: y - 5.5 },
-            end: { x: x + 18.5, y: y + 1.5 },
-            thickness: 1.4,
-            color: PRIMARY,
-          });
-        }
-        lines.forEach((line, i) => {
-          page.drawText(line, {
-            x: x + 26,
-            y: y - 6 - i * itemLineH,
-            size: itemSize,
-            font: regular,
-            color: TEXT,
-          });
-        });
-        y -= lines.length * itemLineH + 7;
-      });
-    });
-
-    cursorY -= rowH + GAP;
-  }
-
-  // ---- Useful details: blank lines to fill in by hand ----
-  const detailsH = 26 + USEFUL_DETAIL_FIELDS.length * 30 + 6;
-  const detailsW = PAGE_W - MARGIN * 2;
-  page.drawRectangle({
-    x: MARGIN,
-    y: cursorY - detailsH,
-    width: detailsW,
-    height: detailsH,
-    borderColor: LINE,
-    borderWidth: 0.75,
-  });
-  page.drawRectangle({ x: MARGIN, y: cursorY - 26, width: detailsW, height: 26, color: PANEL });
-  page.drawText('Useful details', {
-    x: MARGIN + 12,
-    y: cursorY - 17,
-    size: 10,
-    font: bold,
-    color: TEXT,
-  });
-  USEFUL_DETAIL_FIELDS.forEach((label, i) => {
-    const y = cursorY - 26 - 22 - i * 30;
-    page.drawText(clean(label), { x: MARGIN + 12, y, size: 8.5, font: regular, color: MUTED });
-    const labelW = regular.widthOfTextAtSize(clean(label), 8.5);
-    const lineStart = MARGIN + 12 + labelW + 8;
-    const lineEnd = MARGIN + detailsW - 12;
-    page.drawLine({
-      start: { x: lineStart, y: y - 2 },
-      end: { x: lineEnd, y: y - 2 },
-      thickness: 0.6,
-      color: LINE,
-    });
-  });
-  cursorY -= detailsH + GAP;
-
-  // ---- Reassurance note ----
-  const note = 'One step at a time. You don’t need to have everything perfect. Start with the essentials and ask for help.';
-  wrap(note, regular, 9, detailsW).forEach((line, i) => {
-    page.drawText(line, { x: MARGIN, y: cursorY - 8 - i * 12, size: 9, font: regular, color: MUTED });
-  });
-
-  // ---- Footer ----
+  const title = 'Getting ready for';
+  const titleSize = 20;
+  const titleWidth = bold.widthOfTextAtSize(title, titleSize);
+  const titleLineWidth = 190;
+  const titleGap = 8;
+  const titleStart = (PAGE_W - titleWidth - titleGap - titleLineWidth) / 2;
+  page.drawText(title, { x: titleStart, y: PAGE_H - 61, size: titleSize, font: bold, color: TEXT });
   page.drawLine({
-    start: { x: MARGIN, y: 62 },
-    end: { x: PAGE_W - MARGIN, y: 62 },
-    thickness: 0.6,
-    color: LINE,
+    start: { x: titleStart + titleWidth + titleGap, y: PAGE_H - 63 },
+    end: { x: titleStart + titleWidth + titleGap + titleLineWidth, y: PAGE_H - 63 },
+    thickness: 1.2,
+    color: TEXT,
   });
-  page.drawText(`Tel ${PHONE}   |   ${EMAIL}`, {
-    x: MARGIN,
-    y: 46,
-    size: 8.5,
+  const sub = 'Your birth & confinement preparation checklist.';
+  page.drawText(sub, {
+    x: (PAGE_W - bold.widthOfTextAtSize(sub, 12)) / 2,
+    y: PAGE_H - 83,
+    size: 12,
     font: bold,
-    color: PRIMARY,
+    color: TEXT,
   });
-  page.drawText('A practical planning guide. Follow your hospital and care team’s advice.', {
-    x: MARGIN,
-    y: 33,
-    size: 7.5,
+  const tagline = 'A little planning now, one less thing to think about later.';
+  page.drawText(tagline, {
+    x: (PAGE_W - regular.widthOfTextAtSize(tagline, 10)) / 2,
+    y: PAGE_H - 101,
+    size: 10,
     font: regular,
     color: MUTED,
   });
+
+  // ---- Checklist cards (single column) ----
+  const cardW = PAGE_W - MARGIN * 2;
+  const itemSize = 8.5;
+  const itemLineH = 10.5;
+  const textW = cardW - 70;
+  let cursorY = PAGE_H - headerH + 7;
+
+  CHECKLIST_SECTIONS.forEach((section, sectionIndex) => {
+    const items = section.items.map((item) => wrap(item, regular, itemSize, textW));
+    const rowH = 24 + items.reduce((sum, lines) => sum + lines.length * itemLineH + 3, 0) + 3;
+    const x = MARGIN;
+    const top = cursorY;
+    const number = sectionIndex + 1;
+
+    page.drawRectangle({ x, y: top - rowH, width: cardW, height: rowH, borderColor: LINE, borderWidth: 0.75 });
+    page.drawRectangle({ x, y: top - 24, width: cardW, height: 24, color: PANEL });
+    page.drawCircle({ x: x + 16, y: top - 12, size: 8, color: PRIMARY });
+    const numStr = String(number);
+    page.drawText(numStr, {
+      x: x + 16 - bold.widthOfTextAtSize(numStr, 8) / 2,
+      y: top - 15,
+      size: 8,
+      font: bold,
+      color: rgb(1, 1, 1),
+    });
+    page.drawText(clean(section.title), {
+      x: x + 30,
+      y: top - 15,
+      size: 9.5,
+      font: bold,
+      color: TEXT,
+      maxWidth: cardW - 36,
+    });
+
+    let y = top - 24 - 7;
+    items.forEach((lines, itemIndex) => {
+      const isDone = done[sectionOffsets[sectionIndex] + itemIndex] === true;
+      page.drawRectangle({
+        x: x + 22,
+        y: y - 6,
+        width: 8,
+        height: 8,
+        borderColor: isDone ? PRIMARY : MUTED,
+        borderWidth: 0.8,
+      });
+      if (isDone) {
+        page.drawLine({ start: { x: x + 23.5, y: y - 2.5 }, end: { x: x + 25.5, y: y - 4.5 }, thickness: 1.4, color: PRIMARY });
+        page.drawLine({ start: { x: x + 25.5, y: y - 4.5 }, end: { x: x + 30.5, y: y + 2.5 }, thickness: 1.4, color: PRIMARY });
+      }
+      lines.forEach((line, i) => {
+        page.drawText(line, { x: x + 40, y: y - 5 - i * itemLineH, size: itemSize, font: regular, color: TEXT });
+      });
+      y -= lines.length * itemLineH + 3;
+    });
+    cursorY -= rowH + 6;
+  });
+
+  // ---- Due date and support contact band ----
+  const footerX = MARGIN;
+  const footerW = PAGE_W - MARGIN * 2;
+  const bandY = cursorY - 22;
+  page.drawRectangle({ x: footerX, y: bandY, width: footerW, height: 22, color: PANEL });
+  page.drawText('Due date:', { x: footerX + 12, y: bandY + 7, size: 9, font: bold, color: TEXT });
+  page.drawLine({ start: { x: footerX + 60, y: bandY + 5 }, end: { x: PAGE_W / 2 - 10, y: bandY + 5 }, thickness: 0.7, color: MUTED });
+  page.drawLine({ start: { x: PAGE_W / 2, y: bandY + 3 }, end: { x: PAGE_W / 2, y: bandY + 19 }, thickness: 0.8, color: PRIMARY });
+  page.drawText('Support contact:', { x: PAGE_W / 2 + 12, y: bandY + 7, size: 9, font: bold, color: TEXT });
+  page.drawLine({ start: { x: PAGE_W / 2 + 100, y: bandY + 5 }, end: { x: PAGE_W - footerX - 10, y: bandY + 5 }, thickness: 0.7, color: MUTED });
+
+  // ---- Brand and contact footer ----
+  const footerRowY = bandY - 30;
+  try {
+    const logoBytes = await readFile(path.join(process.cwd(), 'public', 'logo', 'logo-full.png'));
+    const logo = await pdf.embedPng(logoBytes);
+    const scale = Math.min(118 / logo.width, 25 / logo.height);
+    const width = logo.width * scale;
+    const height = logo.height * scale;
+    page.drawImage(logo, { x: (footerX + 180 - width) / 2, y: footerRowY, width, height });
+  } catch {
+    const brand = 'Chilli Padi';
+    page.drawText(brand, { x: (footerX + 180 - bold.widthOfTextAtSize(brand, 10)) / 2, y: footerRowY + 7, size: 10, font: bold, color: PRIMARY });
+  }
+  page.drawLine({ start: { x: 180, y: footerRowY + 2 }, end: { x: 180, y: footerRowY + 23 }, thickness: 0.6, color: MUTED });
+  const websiteTextWidth = regular.widthOfTextAtSize(WEBSITE, 8.5);
+  const websiteGroupX = 180 + (225 - (15 + websiteTextWidth)) / 2;
+  page.drawCircle({ x: websiteGroupX + 4.5, y: footerRowY + 12, size: 4.5, borderColor: PRIMARY, borderWidth: 1 });
+  page.drawLine({ start: { x: websiteGroupX, y: footerRowY + 12 }, end: { x: websiteGroupX + 9, y: footerRowY + 12 }, thickness: 0.7, color: PRIMARY });
+  page.drawLine({ start: { x: websiteGroupX + 4.5, y: footerRowY + 7.5 }, end: { x: websiteGroupX + 4.5, y: footerRowY + 16.5 }, thickness: 0.7, color: PRIMARY });
+  page.drawText(WEBSITE, { x: websiteGroupX + 15, y: footerRowY + 8, size: 8.5, font: regular, color: TEXT });
+  page.drawLine({ start: { x: 405, y: footerRowY + 2 }, end: { x: 405, y: footerRowY + 23 }, thickness: 0.6, color: MUTED });
+  const phoneTextWidth = regular.widthOfTextAtSize(PHONE, 8.5);
+  const phoneGroupX = 405 + (PAGE_W - MARGIN - 405 - (15 + phoneTextWidth)) / 2;
+  page.drawSvgPath(
+    'M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01z',
+    { x: phoneGroupX, y: footerRowY + 17, scale: 0.42, color: PRIMARY }
+  );
+  page.drawText(PHONE, { x: phoneGroupX + 15, y: footerRowY + 8, size: 8.5, font: regular, color: TEXT });
 
   return pdf.save();
 }

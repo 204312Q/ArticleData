@@ -91,7 +91,7 @@ export const benefitCategories: BenefitCategory[] = [
       {
         name: 'Pig’s Trotter with Ginger, Vinegar and Egg (猪脚醋)',
         description: 'Pig’s trotter prepared with ginger, vinegar and egg; peppercorn is associated with traditional warming nourishment.',
-        image: `${DISH_DIR}/Pigs_Trotter_with_Ginger_Vinegar_and_Egg.jpg`,
+        image: '/dishes/OneDrive_4_9-24-2026/Pigs_Trotter_with_Fish_Soup.jpg',
       },
     ],
     articles: [
@@ -139,7 +139,7 @@ export const benefitCategories: BenefitCategory[] = [
       {
         name: 'Huang Qi Dang Shen Chicken Soup (黄芪党参鸡汤)',
         description: 'A chicken soup featuring Huang Qi and Dang Shen, inspired by traditional TCM food practices.',
-        image: '/dishes/OneDrive_2_9-24-2026/GinsengChicken.jpg',
+        image: '/dishes/OneDrive_4_9-24-2026/Golden Huang Qi Dang Shen Chicken Soup.png',
       },
       {
         name: 'Ginseng Barramundi Fillet Soup (人参鱼片汤)',
@@ -171,7 +171,7 @@ export const benefitCategories: BenefitCategory[] = [
       {
         name: 'Double Strength Ba Zhen Black Chicken Soup (双倍上品八珍黑鸡汤)',
         description: 'Classical Ba Zhen traditionally includes all three herbs; the kitchen recipe has not been verified.',
-        image: `${DISH_DIR}/Nourishing_and_Beautifying_Black_Chicken_Soup.jpg`,
+        image: '/dishes/OneDrive_4_9-24-2026/double_strength_ba_zhen_black_chicken_soup.jpg',
       },
     ],
     articles: [
@@ -193,7 +193,7 @@ export const benefitCategories: BenefitCategory[] = [
       {
         name: 'Milk Boosting Fish and Papaya Soup (木瓜鱼汤)',
         description: 'Day 2, lunch; also appears on other days. Explicitly contains fish and papaya; the dish title is reproduced from the menu.',
-        image: `${DISH_DIR}/Papaya Fish Soup.jpg`,
+        image: '/dishes/OneDrive_4_9-24-2026/Papaya Fish Soup.jpg',
       },
       {
         name: 'Double Boiled Lotus Root, Peanut & Dried Tangerine Peel Pork Rib Soup (莲藕花生排骨汤)',

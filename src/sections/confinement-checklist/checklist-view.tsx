@@ -38,7 +38,7 @@ type ChecklistState = {
 
 // ----------------------------------------------------------------------
 // PDF: the ticks are POSTed to build it. The last result is cached so Share
-// can run straight inside the tap — mobile browsers only allow sharing during
+// can run straight inside the tap â€” mobile browsers only allow sharing during
 // a fresh user gesture.
 
 let cachedPdf: { key: string; blob: Blob } | null = null;
@@ -105,7 +105,7 @@ function useChecklistPdf(state: ChecklistState) {
       }
     } catch (error) {
       if (!(error instanceof DOMException && error.name === 'AbortError')) {
-        setNotice('Sorry, we couldn’t prepare the PDF. Please try again.');
+        setNotice('Sorry, we couldnâ€™t prepare the PDF. Please try again.');
       }
     } finally {
       setBusy(null);
@@ -365,7 +365,7 @@ export function ChecklistView() {
                 One step at a time
               </Typography>
               <Typography color="text.secondary">
-                You don’t need to have everything perfect. Start with the essentials and ask for
+                You don't need to have everything perfect. Start with the essentials and ask for
                 help.
               </Typography>
             </Box>
