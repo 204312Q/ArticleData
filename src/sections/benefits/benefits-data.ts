@@ -42,8 +42,6 @@ const ingredient = (name: string, file: string, description?: string): BenefitIn
   ...(description ? { description } : {}),
 });
 
-const DISH_DIR = '/dishes/OneDrive_3_9-24-2026';
-
 export const benefitCategories: BenefitCategory[] = [
   {
     id: 'supporting-digestion',
@@ -59,12 +57,12 @@ export const benefitCategories: BenefitCategory[] = [
       {
         name: 'Chinese Yam Carrot Chicken Soup (山药红萝卜鸡汤)',
         description: 'A chicken soup prepared with Chinese yam and carrot.',
-        image: '/dishes/OneDrive_1_9-24-2026/IMG_0170_Chicken Soup.jpg',
+        image: '/dishes/Benefits/grey_placeholder.jpg',
       },
       {
         name: 'Double Boiled Lotus Root, Peanut & Dried Tangerine Peel Pork Rib Soup (莲藕花生排骨汤)',
         description: 'A double-boiled pork rib soup with lotus root, peanuts and dried tangerine peel.',
-        image: `${DISH_DIR}/He Shou Wu Pork Rib Soup.jpg`,
+        image: '/dishes/Benefits/grey_placeholder.jpg',
       },
     ],
     articles: [
@@ -86,7 +84,7 @@ export const benefitCategories: BenefitCategory[] = [
       {
         name: 'Steamed Royal Chicken with Ginger Garlic Sauce (姜蒜蒸豪宫鸡腿)',
         description: 'Steamed chicken served with ginger and garlic sauce.',
-        image: `${DISH_DIR}/Baked Herbal Chicken.jpg`,
+        image: '/dishes/Benefits/grey_placeholder.jpg',
       },
       {
         name: 'Pig’s Trotter with Ginger, Vinegar and Egg (猪脚醋)',
@@ -112,13 +110,13 @@ export const benefitCategories: BenefitCategory[] = [
     dishes: [
       {
         name: 'Sheng Yu Fillet with Herbal Chuan Xiong Sauce (川芎药材炒生鱼片)',
-        description: 'Day 22, lunch. Explicitly names Chuan Xiong.',
-        image: '/dishes/OneDrive_2_9-24-2026/Sheng Yu Fillet with Spring Onion and Giner.png',
+        description: '',
+        image: '/dishes/Benefits/grey_placeholder.jpg',
       },
       {
         name: 'Stir Fried Lady Finger with Turmeric and Egg (黄姜炒秋葵与蛋)',
-        description: 'Day 23, dinner. Explicitly contains turmeric.',
-        image: '/dishes/OneDrive_2_9-24-2026/Veggie.jpg',
+        description: '',
+        image: '/dishes/Benefits/grey_placeholder.jpg',
       },
     ],
     articles: [
@@ -144,7 +142,7 @@ export const benefitCategories: BenefitCategory[] = [
       {
         name: 'Ginseng Barramundi Fillet Soup (人参鱼片汤)',
         description: 'A fish soup pairing barramundi with ginseng in a traditional nourishing dish.',
-        image: '/dishes/OneDrive_4_9-24-2026/Fish Soup.jpg',
+        image: '/dishes/Benefits/grey_placeholder.jpg',
       },
     ],
     articles: [
@@ -166,7 +164,7 @@ export const benefitCategories: BenefitCategory[] = [
       {
         name: 'Four Herbs Snow Fungus Chicken Soup (四物银耳鸡汤)',
         description: 'The Chinese name identifies Si Wu. The recipe’s classical formula has not been verified.',
-        image: '/dishes/OneDrive_1_9-24-2026/Snow Fungus.png',
+        image: '/dishes/Benefits/grey_placeholder.jpg',
       },
       {
         name: 'Double Strength Ba Zhen Black Chicken Soup (双倍上品八珍黑鸡汤)',
@@ -188,17 +186,17 @@ export const benefitCategories: BenefitCategory[] = [
       ingredient('Papaya (木瓜)', 'Vibrant Papaya with Glossy Seeds'),
       ingredient('Fish (鱼)', 'Raw Fish Fillets on White', 'Appears with papaya in traditional breastfeeding soups.'),
       ingredient('Peanuts (花生)', 'peanuts', 'Appears in traditional breastfeeding soups, including peanut and pork trotter preparations.'),
-    ],
+    ],  
     dishes: [
       {
         name: 'Milk Boosting Fish and Papaya Soup (木瓜鱼汤)',
-        description: 'Day 2, lunch; also appears on other days. Explicitly contains fish and papaya; the dish title is reproduced from the menu.',
+        description: '',
         image: '/dishes/OneDrive_4_9-24-2026/Papaya Fish Soup.jpg',
       },
       {
         name: 'Double Boiled Lotus Root, Peanut & Dried Tangerine Peel Pork Rib Soup (莲藕花生排骨汤)',
-        description: 'Day 17, dinner. Explicitly contains peanuts.',
-        image: `${DISH_DIR}/He Shou Wu Pork Rib Soup.jpg`,
+        description: '',
+        image: '/dishes/Benefits/grey_placeholder.jpg',
       },
     ],
     articles: [

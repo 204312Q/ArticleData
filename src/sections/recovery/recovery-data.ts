@@ -46,21 +46,21 @@ export const RECOVERY_MEALS: {
     description: 'Fish fillets prepared with spring onion and ginger, providing protein as part of a balanced diet during recovery.',
     chineseName: '葱姜炒生鱼片',
     chineseDescription: '生鱼片搭配青葱与姜丝，提供蛋白质，为术后恢复期间的均衡饮食增添营养。',
-    image: '/dishes/OneDrive_2_9-24-2026/Sheng Yu Fillet with Spring Onion and Giner.png',
+    image: '/dishes/OneDrive_2_9-24-2026/Steamed Fish with Ginger and Scallions.png',
   },
   {
     name: 'Braised Pork Rib with Tofu & Shimeji Mushroom',
     description: 'Braised pork ribs and tofu bring together animal and plant protein for nourishment during recovery.',
     chineseName: '豆腐焖排骨与日本菇',
     chineseDescription: '排骨搭配豆腐与日本菇，结合动物与植物蛋白质，为恢复期间提供日常营养。',
-    image: '/dishes/OneDrive_2_9-24-2026/Braised_Pork_Rib_with_Tofu.png',
+    image: '/dishes/OneDrive_2_9-24-2026/Braised Ribs with Tofu and Mushrooms.png',
   },
   {
     name: 'Salmon Tofu Patty',
     description: 'A salmon and tofu patty that adds protein and variety to everyday meals during recovery.',
     chineseName: '香煎三文鱼豆腐饼',
     chineseDescription: '三文鱼与豆腐制成香煎饼，为恢复期间的日常膳食增添蛋白质与变化。',
-    image: '/dishes/OneDrive_2_9-24-2026/SalmonTofu.png',
+    image: '/dishes/OneDrive_2_9-24-2026/Golden_Salmon_Tofu.png',
   },
 ];
 

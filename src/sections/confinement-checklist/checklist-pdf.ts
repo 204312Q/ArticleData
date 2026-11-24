@@ -126,13 +126,15 @@ export async function buildChecklistPdf({
   // ---- Checklist cards (single column) ----
   const cardW = PAGE_W - MARGIN * 2;
   const itemSize = 8.5;
-  const itemLineH = 10.5;
+  const itemLineH = 13;
+  const itemGap = 7;
+  const sectionGap = 12;
   const textW = cardW - 70;
   let cursorY = PAGE_H - headerH + 7;
 
   CHECKLIST_SECTIONS.forEach((section, sectionIndex) => {
     const items = section.items.map((item) => wrap(item, regular, itemSize, textW));
-    const rowH = 24 + items.reduce((sum, lines) => sum + lines.length * itemLineH + 3, 0) + 3;
+    const rowH = 24 + items.reduce((sum, lines) => sum + lines.length * itemLineH + itemGap, 0) + 5;
     const x = MARGIN;
     const top = cursorY;
     const number = sectionIndex + 1;
@@ -157,7 +159,7 @@ export async function buildChecklistPdf({
       maxWidth: cardW - 36,
     });
 
-    let y = top - 24 - 7;
+    let y = top - 24 - 10;
     items.forEach((lines, itemIndex) => {
       const isDone = done[sectionOffsets[sectionIndex] + itemIndex] === true;
       page.drawRectangle({
@@ -175,9 +177,9 @@ export async function buildChecklistPdf({
       lines.forEach((line, i) => {
         page.drawText(line, { x: x + 40, y: y - 5 - i * itemLineH, size: itemSize, font: regular, color: TEXT });
       });
-      y -= lines.length * itemLineH + 3;
+      y -= lines.length * itemLineH + itemGap;
     });
-    cursorY -= rowH + 6;
+    cursorY -= rowH + sectionGap;
   });
 
   // ---- Due date and support contact band ----

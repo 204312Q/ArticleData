@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 
 import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Dialog from '@mui/material/Dialog';
 import Button from '@mui/material/Button';
@@ -249,48 +250,76 @@ export function RecoveryView() {
           <Box
             sx={{
               display: 'grid',
-              gap: 2,
-              gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)' },
+              gap: { xs: 4, md: 3 },
+              gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, minmax(0, 1fr))' },
             }}
           >
             {RECOVERY_MEALS.map((meal) => (
               <Box
                 key={meal.name}
                 sx={{
-                  borderRadius: 3,
-                  overflow: 'hidden',
-                  bgcolor: 'background.paper',
-                  border: '1px solid',
-                  borderColor: 'divider',
-                  boxShadow: '0 8px 24px rgba(15, 23, 42, 0.06)',
+                  minWidth: 0,
+                  height: '100%',
                 }}
               >
-                <Box sx={{ position: 'relative', aspectRatio: '1 / 1' }}>
-                  <Image
-                    fill
-                    alt={meal.name}
-                    src={meal.image}
-                    sizes="(max-width: 600px) 100vw, 33vw"
-                    style={{ objectFit: 'cover' }}
-                  />
-                </Box>
-                <Stack spacing={0.75} sx={{ p: { xs: 2, md: 2.25 } }}>
-                  <Typography variant="subtitle1" sx={{ fontWeight: 700, lineHeight: 1.35 }}>
+                <Card
+                  elevation={0}
+                  sx={{
+                    height: '100%',
+                    overflow: 'hidden',
+                    borderRadius: { xs: 3, md: 4 },
+                    border: 0,
+                    display: 'flex',
+                    flexDirection: 'column',
+                  }}
+                >
+                  <Box
+                    sx={{
+                      position: 'relative',
+                      width: '100%',
+                      aspectRatio: '1 / 1',
+                      flexShrink: 0,
+                      overflow: 'hidden',
+                      bgcolor: 'common.white',
+                    }}
+                  >
+                    <Image
+                      fill
+                      alt={meal.name}
+                      src={meal.image}
+                      sizes="(max-width: 600px) 100vw, 33vw"
+                      style={{ objectFit: 'contain' }}
+                    />
+                  </Box>
+                  <Stack spacing={1} sx={{ p: { xs: 2, md: 2.5 }, flexGrow: 1, minWidth: 0 }}>
+                  <Typography
+                    variant="subtitle1"
+                    sx={{ fontSize: { xs: '1.1rem', md: '1.2rem' }, fontWeight: 700, lineHeight: 1.4, overflowWrap: 'anywhere' }}
+                  >
                     {meal.name}
                   </Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{ fontSize: { xs: '0.95rem', md: '1rem' }, lineHeight: 1.65, overflowWrap: 'anywhere' }}
+                  >
                     {meal.description}
                   </Typography>
                   <Typography
                     variant="subtitle2"
-                    sx={{ color: 'primary.main', fontWeight: 700, pt: 0.5 }}
+                    sx={{ color: 'primary.main', fontSize: '1rem', fontWeight: 400, pt: 0.5, overflowWrap: 'anywhere' }}
                   >
                     {meal.chineseName}
                   </Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{ fontSize: { xs: '0.95rem', md: '1rem' }, lineHeight: 1.65, overflowWrap: 'anywhere' }}
+                  >
                     {meal.chineseDescription}
                   </Typography>
-                </Stack>
+                  </Stack>
+                </Card>
               </Box>
             ))}
           </Box>
