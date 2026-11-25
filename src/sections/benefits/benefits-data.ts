@@ -57,12 +57,12 @@ export const benefitCategories: BenefitCategory[] = [
       {
         name: 'Chinese Yam Carrot Chicken Soup (山药红萝卜鸡汤)',
         description: 'A chicken soup prepared with Chinese yam and carrot.',
-        image: '/dishes/Benefits/grey_placeholder.jpg',
+        image: '/dishes/OneDrive_2_9-24-2026/Chinese Yam Carrot Chicken Soup .png',
       },
       {
         name: 'Double Boiled Lotus Root, Peanut & Dried Tangerine Peel Pork Rib Soup (莲藕花生排骨汤)',
         description: 'A double-boiled pork rib soup with lotus root, peanuts and dried tangerine peel.',
-        image: '/dishes/Benefits/grey_placeholder.jpg',
+        image: '/dishes/OneDrive_2_9-24-2026/Double Boiled Lotus Root, Peanut & Dried Tangerine Peel Pork Rib Soup.png',
       },
     ],
     articles: [
@@ -84,12 +84,12 @@ export const benefitCategories: BenefitCategory[] = [
       {
         name: 'Steamed Royal Chicken with Ginger Garlic Sauce (姜蒜蒸豪宫鸡腿)',
         description: 'Steamed chicken served with ginger and garlic sauce.',
-        image: '/dishes/Benefits/grey_placeholder.jpg',
+        image: '/dishes/OneDrive_2_9-24-2026/Steamed Chicken with Ginger Garlic Sauce.png',
       },
       {
         name: 'Pig’s Trotter with Ginger, Vinegar and Egg (猪脚醋)',
         description: 'Pig’s trotter prepared with ginger, vinegar and egg; peppercorn is associated with traditional warming nourishment.',
-        image: '/dishes/OneDrive_4_9-24-2026/Pigs_Trotter_with_Fish_Soup.jpg',
+        image: '/dishes/OneDrive_2_9-24-2026/PigTrotters.jpg',
       },
     ],
     articles: [
@@ -111,12 +111,12 @@ export const benefitCategories: BenefitCategory[] = [
       {
         name: 'Sheng Yu Fillet with Herbal Chuan Xiong Sauce (川芎药材炒生鱼片)',
         description: '',
-        image: '/dishes/Benefits/grey_placeholder.jpg',
+        image: '/dishes/OneDrive_2_9-24-2026/Sheng Yu Fillet with Herbal Chuan Xiong Sauce.png',
       },
       {
         name: 'Stir Fried Lady Finger with Turmeric and Egg (黄姜炒秋葵与蛋)',
         description: '',
-        image: '/dishes/Benefits/grey_placeholder.jpg',
+        image: '/dishes/OneDrive_2_9-24-2026/Stir Fried Lady Finger with Turmeric and Egg.png',
       },
     ],
     articles: [
@@ -137,12 +137,12 @@ export const benefitCategories: BenefitCategory[] = [
       {
         name: 'Huang Qi Dang Shen Chicken Soup (黄芪党参鸡汤)',
         description: 'A chicken soup featuring Huang Qi and Dang Shen, inspired by traditional TCM food practices.',
-        image: '/dishes/OneDrive_4_9-24-2026/Golden Huang Qi Dang Shen Chicken Soup.png',
+        image: '/dishes/OneDrive_2_9-24-2026/GinsengChicken.jpg',
       },
       {
         name: 'Ginseng Barramundi Fillet Soup (人参鱼片汤)',
         description: 'A fish soup pairing barramundi with ginseng in a traditional nourishing dish.',
-        image: '/dishes/Benefits/grey_placeholder.jpg',
+        image: '/dishes/OneDrive_2_9-24-2026/Golden ginseng fish soup.png',
       },
     ],
     articles: [
@@ -164,7 +164,7 @@ export const benefitCategories: BenefitCategory[] = [
       {
         name: 'Four Herbs Snow Fungus Chicken Soup (四物银耳鸡汤)',
         description: 'The Chinese name identifies Si Wu. The recipe’s classical formula has not been verified.',
-        image: '/dishes/Benefits/grey_placeholder.jpg',
+        image: '/dishes/OneDrive_2_9-24-2026/Four Herbs Snow Fungus Chicken Soup.png',
       },
       {
         name: 'Double Strength Ba Zhen Black Chicken Soup (双倍上品八珍黑鸡汤)',
@@ -191,12 +191,12 @@ export const benefitCategories: BenefitCategory[] = [
       {
         name: 'Milk Boosting Fish and Papaya Soup (木瓜鱼汤)',
         description: '',
-        image: '/dishes/OneDrive_4_9-24-2026/Papaya Fish Soup.jpg',
+        image: '/dishes/OneDrive_2_9-24-2026/FishSoup.jpg',
       },
       {
         name: 'Double Boiled Lotus Root, Peanut & Dried Tangerine Peel Pork Rib Soup (莲藕花生排骨汤)',
         description: '',
-        image: '/dishes/Benefits/grey_placeholder.jpg',
+        image: '/dishes/OneDrive_2_9-24-2026/Double Boiled Lotus Root, Peanut & Dried Tangerine Peel Pork Rib Soup.png',
       },
     ],
     articles: [
