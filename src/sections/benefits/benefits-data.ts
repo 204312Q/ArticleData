@@ -89,7 +89,7 @@ export const benefitCategories: BenefitCategory[] = [
       {
         name: 'Pig’s Trotter with Ginger, Vinegar and Egg (猪脚醋)',
         description: 'Pig’s trotter prepared with ginger, vinegar and egg; peppercorn is associated with traditional warming nourishment.',
-        image: '/dishes/OneDrive_2_9-24-2026/PigTrotters.jpg',
+        image: '/dishes/OneDrive_2_9-24-2026/Pigs_Trotter_with_Fish_Soup.jpg',
       },
     ],
     articles: [
@@ -137,7 +137,7 @@ export const benefitCategories: BenefitCategory[] = [
       {
         name: 'Huang Qi Dang Shen Chicken Soup (黄芪党参鸡汤)',
         description: 'A chicken soup featuring Huang Qi and Dang Shen, inspired by traditional TCM food practices.',
-        image: '/dishes/OneDrive_2_9-24-2026/GinsengChicken.jpg',
+        image: '/dishes/OneDrive_2_9-24-2026/Golden Huang Qi Dang Shen Chicken Soup.png',
       },
       {
         name: 'Ginseng Barramundi Fillet Soup (人参鱼片汤)',
@@ -191,7 +191,7 @@ export const benefitCategories: BenefitCategory[] = [
       {
         name: 'Milk Boosting Fish and Papaya Soup (木瓜鱼汤)',
         description: '',
-        image: '/dishes/OneDrive_2_9-24-2026/FishSoup.jpg',
+        image: '/dishes/OneDrive_2_9-24-2026/Papaya Fish Soup.jpg',
       },
       {
         name: 'Double Boiled Lotus Root, Peanut & Dried Tangerine Peel Pork Rib Soup (莲藕花生排骨汤)',

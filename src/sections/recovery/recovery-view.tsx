@@ -1,18 +1,13 @@
 'use client';
 
 import Image from 'next/image';
-import { useState } from 'react';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-import Dialog from '@mui/material/Dialog';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import DialogTitle from '@mui/material/DialogTitle';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
 
 import { paths } from 'src/routes/paths';
 
@@ -25,10 +20,8 @@ import {
   RECOVERY_MEALS,
   RECOVERY_NOTICE,
   RECOVERY_BENEFITS,
-  RECOVERY_CHECKLIST,
   RECOVERY_MEALS_NOTE,
   RECOVERY_WHATSAPP_URL,
-  RECOVERY_CHECKLIST_TITLE,
 } from './recovery-data';
 
 // ----------------------------------------------------------------------
@@ -118,62 +111,6 @@ function RecoveryHero() {
           </Stack>
         </Stack>
     </PageHero>
-  );
-}
-
-// ----------------------------------------------------------------------
-
-function ChecklistBanner() {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <>
-      <Stack
-        direction={{ xs: 'column', md: 'row' }}
-        alignItems={{ xs: 'flex-start', md: 'center' }}
-        spacing={{ xs: 2, md: 3 }}
-        sx={{ p: { xs: 3, md: 4 }, borderRadius: 3, bgcolor: PANEL_BG }}
-      >
-        <Stack direction="row" alignItems="center" spacing={3} sx={{ flexGrow: 1 }}>
-          <RecoveryIcon name="checklist" sx={{ width: 56, height: 56, color: 'primary.main' }} />
-          <Box sx={{ pl: 3, borderLeft: '1px solid', borderColor: 'divider' }}>
-            <Typography variant="h4" component="h2">
-              Getting ready to recover at home?
-            </Typography>
-            <Typography color="text.secondary">
-              A practical checklist to help you and your family plan ahead.
-            </Typography>
-          </Box>
-        </Stack>
-
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ width: { xs: 1, md: 'auto' } }}>
-          <Button
-            variant="contained"
-            color="primary"
-            onClick={() => setOpen(true)}
-            sx={{ color: 'common.white', borderRadius: 999, px: 3 }}
-          >
-            View Preparation Checklist
-          </Button>
-        </Stack>
-      </Stack>
-
-      <Dialog open={open} onClose={() => setOpen(false)} fullWidth maxWidth="sm">
-        <DialogTitle>{RECOVERY_CHECKLIST_TITLE}</DialogTitle>
-        <DialogContent>
-          <Stack component="ul" spacing={1.5} sx={{ m: 0, pl: 2.5 }}>
-            {RECOVERY_CHECKLIST.map((item) => (
-              <Typography key={item} component="li" color="text.secondary">
-                {item}
-              </Typography>
-            ))}
-          </Stack>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setOpen(false)}>Close</Button>
-        </DialogActions>
-      </Dialog>
-    </>
   );
 }
 
@@ -325,10 +262,6 @@ export function RecoveryView() {
           </Box>
         </Box>
 
-
-        <Box component="section" sx={sectionSx}>
-          <ChecklistBanner />
-        </Box>
 
         <Box component="section" sx={sectionSx}>
           <RecoveryFaq />
