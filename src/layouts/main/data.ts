@@ -5,6 +5,7 @@ import { paths } from 'src/routes/paths';
 export type MainNavItem = {
   title: string;
   path: string;
+  children?: MainNavItem[];
 };
 
 export type FooterLinkItem = {
@@ -31,7 +32,15 @@ export type PaymentType = {
 
 export const mainNavItems: MainNavItem[] = [
   { title: 'About Us', path: paths.about },
-  { title: 'Confinement Menu', path: paths.menu },
+  {
+    title: 'Menu',
+    path: paths.menu,
+    children: [
+      { title: 'Confinement Menu', path: paths.menu },
+      { title: 'Recovery Meal', path: paths.recoveryMeals },
+      { title: 'Trial Meal', path: paths.trialMeal },
+    ],
+  },
   { title: 'Articles', path: paths.post.root },
   { title: 'FAQ', path: paths.faqs },
   {title: 'Baby Gift Set', path: paths.babyFullMonthGiftSet},

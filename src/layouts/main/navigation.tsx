@@ -6,7 +6,10 @@ import { useState, useEffect } from 'react';
 import { varAlpha } from 'minimal-shared/utils';
 
 import Box from '@mui/material/Box';
+import Collapse from '@mui/material/Collapse';
 import Link from '@mui/material/Link';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
 import Drawer from '@mui/material/Drawer';
 import Button from '@mui/material/Button';
@@ -41,15 +44,115 @@ export function MainNavigation({
 }: NavigationProps) {
   const pathname = usePathname();
   const [hasMounted, setHasMounted] = useState(false);
+  const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
+  const [expandedItem, setExpandedItem] = useState<string | null>(null);
 
   useEffect(() => {
     setHasMounted(true);
   }, []);
 
   const links = items.map((item) => {
-    const isActive =
+    const isActive = Boolean(
       hasMounted &&
-      (pathname === item.path || (item.path !== paths.home && pathname.startsWith(`${item.path}/`)));
+        (pathname === item.path ||
+          (item.path !== paths.home && pathname.startsWith(`${item.path}/`)) ||
+          item.children?.some(
+            (child) =>
+              pathname === child.path ||
+              (child.path !== paths.home && pathname.startsWith(`${child.path}/`))
+          ))
+    );
+
+    if (item.children?.length) {
+      const isOpen = orientation === 'horizontal' ? Boolean(menuAnchor) : expandedItem === item.title;
+
+      return (
+        <Box key={item.title} sx={{ position: 'relative' }}>
+          <Button
+            aria-expanded={isOpen}
+            aria-haspopup={orientation === 'horizontal' ? 'menu' : undefined}
+            onClick={(event) => {
+              if (orientation === 'horizontal') {
+                setMenuAnchor(menuAnchor ? null : event.currentTarget);
+              } else {
+                setExpandedItem(isOpen ? null : item.title);
+              }
+            }}
+            endIcon={
+              <Iconify
+                width={16}
+                icon={
+                  orientation === 'vertical' && isOpen
+                    ? 'eva:arrow-ios-upward-fill'
+                    : 'eva:arrow-ios-downward-fill'
+                }
+              />
+            }
+            sx={(theme) => ({
+              px: orientation === 'horizontal' ? 1.25 : 0,
+              py: orientation === 'horizontal' ? 0.75 : 1,
+              minWidth: 'auto',
+              width: orientation === 'vertical' ? '100%' : undefined,
+              justifyContent: orientation === 'vertical' ? 'space-between' : 'center',
+              fontSize: 15,
+              fontWeight: 600,
+              letterSpacing: '0.01em',
+              textTransform: 'none',
+              color: theme.vars.palette.primary.main,
+              ...(orientation === 'horizontal' && {
+                display: 'inline-flex',
+                gap: 0.5,
+                '& .MuiButton-endIcon': { marginLeft: 0 },
+              }),
+            })}
+          >
+            {item.title}
+          </Button>
+
+          {orientation === 'horizontal' ? (
+            <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={() => setMenuAnchor(null)}>
+              {item.children.map((child) => (
+                <MenuItem
+                  key={child.path}
+                  component={RouterLink}
+                  href={child.path}
+                  onClick={() => {
+                    setMenuAnchor(null);
+                    onNavigate?.();
+                  }}
+                >
+                  {child.title}
+                </MenuItem>
+              ))}
+            </Menu>
+          ) : (
+            <Collapse in={isOpen} timeout="auto" unmountOnExit>
+              <Stack spacing={0.25} sx={{ pl: 2, pb: 0.5 }}>
+                {item.children.map((child) => (
+                  <Link
+                    key={child.path}
+                    href={child.path}
+                    component={RouterLink}
+                    color="inherit"
+                    underline="none"
+                    onClick={onNavigate}
+                    sx={{
+                      py: 1,
+                      fontSize: 14,
+                      fontWeight: 600,
+                      color: 'primary.main',
+                      '&:hover': { color: 'primary.dark' },
+                    }}
+                  >
+                    {child.title}
+                  </Link>
+                ))}
+              </Stack>
+            </Collapse>
+          )}
+        </Box>
+      );
+    }
 
     return (
       <Link
@@ -71,17 +174,21 @@ export function MainNavigation({
               : theme.vars.palette.primary.main,
           transition: theme.transitions.create(['color']),
           ...(orientation === 'horizontal' && {
+            position: 'relative',
             display: 'inline-flex',
             alignItems: 'center',
             gap: 0.75,
             '&::before': {
               content: '""',
+              position: 'absolute',
+              left: 0,
+              top: '50%',
               width: 6,
               height: 6,
               borderRadius: '50%',
               backgroundColor: varAlpha(theme.vars.palette.grey['500Channel'], 0.55),
               opacity: isActive ? 1 : 0,
-              transform: isActive ? 'scale(1)' : 'scale(0)',
+              transform: isActive ? 'translateY(-50%) scale(1)' : 'translateY(-50%) scale(0)',
               transition: theme.transitions.create(['opacity', 'transform'], {
                 duration: theme.transitions.duration.shorter,
               }),
@@ -92,7 +199,7 @@ export function MainNavigation({
             '&:hover': {
               '&::before': {
                 opacity: 1,
-                transform: 'scale(1)',
+                transform: 'translateY(-50%) scale(1)',
               },
             },
           }),
@@ -113,7 +220,7 @@ export function MainNavigation({
   }
 
   return (
-    <Stack direction="row" spacing={0.5} alignItems="center">
+    <Stack direction="row" spacing={2} alignItems="center">
       {links}
     </Stack>
   );

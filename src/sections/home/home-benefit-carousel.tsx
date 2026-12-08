@@ -5,6 +5,7 @@ import type { BenefitCard } from './home-data';
 import Image from 'next/image';
 
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -51,6 +52,15 @@ export function HomeBenefitCarousel({ items }: HomeBenefitCarouselProps) {
               <Typography variant="body2" color="text.secondary">
                 {item.description}
               </Typography>
+              {item.url && (
+                <Button
+                  variant="contained"
+                  href={item.url}
+                  sx={{ width: 'fit-content', color: 'common.white' }}
+                >
+                  Recovery Menu
+                </Button>
+              )}
             </Stack>
           </Card>
         ))}

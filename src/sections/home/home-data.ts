@@ -38,6 +38,7 @@ export type BenefitCard = {
   imageHeight: number;
   alt: string;
   description: string;
+  url?: string;
 };
 
 export type FeatureCard = {
@@ -135,7 +136,8 @@ export const benefitCards: BenefitCard[] = [
     imageHeight: 518,
     alt: 'Meals crafted for your recovery',
     description:
-    `Our meals are prepared low in sodium and MSG-free without compromising the taste. These essential nutrients and traditional herbs improve digestion, support healthy lactation and restore the body's core energy.`
+      `Our meals are prepared low in sodium and MSG-free without compromising the taste. These essential nutrients and traditional herbs improve digestion, support healthy lactation and restore the body's core energy.`,
+    url: paths.recoveryMeals,
   }
   
 ];

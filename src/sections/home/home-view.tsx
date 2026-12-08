@@ -149,6 +149,15 @@ export function HomeView() {
                         <Typography variant="body2" color="text.secondary">
                           {item.description}
                         </Typography>
+                        {item.url && (
+                          <Button
+                            variant="contained"
+                            href={item.url}
+                            sx={{ width: 'fit-content', color: 'common.white' }}
+                          >
+                            Recovery Menu
+                          </Button>
+                        )}
                       </Stack>
                     </Card>
                   );
@@ -156,36 +165,6 @@ export function HomeView() {
               </Box>
 
             </Box>
-            <Box component="section">
-              <SectionHeading title="Partners" />
-
-
-              <Box
-                sx={{
-                  display: 'grid',
-                  gap: 3,
-                  mt: 5,
-                  mb: 4,
-                  alignItems: 'center',
-                  justifyItems: 'center',
-                  gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' },
-                }}
-              >
-                {partnerLogos.map((item) => (
-                  <Box
-                    key={item.id}
-                    sx={{
-                      position: 'relative',
-                      width: { xs: 120, sm: 140, md: 160 },
-                      height: { xs: 72, sm: 84, md: 96 },
-                    }}
-                  >
-                    <Image fill alt={item.alt} src={item.src} style={{ objectFit: 'contain' }} />
-                  </Box>
-                ))}
-              </Box>
-            </Box>
-
             <Box component="section">
               <Box
                 sx={{
@@ -227,13 +206,22 @@ export function HomeView() {
                   <Typography variant="h2" sx={{ color: 'common.white' }}>
                     Explore the dishes mums look forward to every day.
                   </Typography>
-                  <Button
-                    variant="contained"
-                    href={paths.menu}
-                    sx={{ width: 'fit-content', color: 'common.white' }}
-                  >
-                    View Menu
-                  </Button>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+                    <Button
+                      variant="contained"
+                      href={paths.menu}
+                      sx={{ width: 'fit-content', color: 'common.white' }}
+                    >
+                      View Menu
+                    </Button>
+                    <Button
+                      variant="contained"
+                      href={paths.benefits}
+                      sx={{ width: 'fit-content', color: 'common.white' }}
+                    >
+                      View Benefits
+                    </Button>
+                  </Box>
                 </Stack>
               </Box>
             </Box>
@@ -381,6 +369,35 @@ export function HomeView() {
                 >
                   Order Now
                 </Button>
+              </Box>
+            </Box>
+
+            <Box component="section">
+              <SectionHeading title="Partners" />
+
+              <Box
+                sx={{
+                  display: 'grid',
+                  gap: 3,
+                  mt: 5,
+                  mb: 4,
+                  alignItems: 'center',
+                  justifyItems: 'center',
+                  gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' },
+                }}
+              >
+                {partnerLogos.map((item) => (
+                  <Box
+                    key={item.id}
+                    sx={{
+                      position: 'relative',
+                      width: { xs: 120, sm: 140, md: 160 },
+                      height: { xs: 72, sm: 84, md: 96 },
+                    }}
+                  >
+                    <Image fill alt={item.alt} src={item.src} style={{ objectFit: 'contain' }} />
+                  </Box>
+                ))}
               </Box>
             </Box>
           </Stack>
