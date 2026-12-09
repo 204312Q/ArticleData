@@ -51,6 +51,16 @@ export function MainNavigation({
     setHasMounted(true);
   }, []);
 
+  useEffect(() => {
+    if (!menuAnchor) return undefined;
+
+    const closeMenuOnScroll = () => setMenuAnchor(null);
+
+    window.addEventListener('scroll', closeMenuOnScroll, true);
+
+    return () => window.removeEventListener('scroll', closeMenuOnScroll, true);
+  }, [menuAnchor]);
+
   const links = items.map((item) => {
     const isActive = Boolean(
       hasMounted &&
@@ -110,7 +120,12 @@ export function MainNavigation({
           </Button>
 
           {orientation === 'horizontal' ? (
-            <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={() => setMenuAnchor(null)}>
+            <Menu
+              anchorEl={menuAnchor}
+              open={Boolean(menuAnchor)}
+              onClose={() => setMenuAnchor(null)}
+              disableScrollLock
+            >
               {item.children.map((child) => (
                 <MenuItem
                   key={child.path}
