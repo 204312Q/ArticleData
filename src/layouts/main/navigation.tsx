@@ -2,7 +2,7 @@
 
 import type { MainNavItem } from './data';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { varAlpha } from 'minimal-shared/utils';
 
 import Box from '@mui/material/Box';
@@ -45,16 +45,58 @@ export function MainNavigation({
   const pathname = usePathname();
   const [hasMounted, setHasMounted] = useState(false);
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
+  const [openMenuTitle, setOpenMenuTitle] = useState<string | null>(null);
   const [expandedItem, setExpandedItem] = useState<string | null>(null);
+  const menuCloseTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearMenuCloseTimeout = () => {
+    if (menuCloseTimeout.current) {
+      clearTimeout(menuCloseTimeout.current);
+      menuCloseTimeout.current = null;
+    }
+  };
+
+  const openMenu = (title: string, anchor: HTMLElement) => {
+    clearMenuCloseTimeout();
+    setOpenMenuTitle(title);
+    setMenuAnchor(anchor);
+  };
+
+  const closeMenu = () => {
+    clearMenuCloseTimeout();
+    setOpenMenuTitle(null);
+    setMenuAnchor(null);
+  };
+
+  const scheduleMenuClose = () => {
+    clearMenuCloseTimeout();
+    menuCloseTimeout.current = setTimeout(() => {
+      setOpenMenuTitle(null);
+      setMenuAnchor(null);
+      menuCloseTimeout.current = null;
+    }, 250);
+  };
 
   useEffect(() => {
     setHasMounted(true);
   }, []);
 
+  useEffect(
+    () => () => {
+      if (menuCloseTimeout.current) clearTimeout(menuCloseTimeout.current);
+    },
+    []
+  );
+
   useEffect(() => {
     if (!menuAnchor) return undefined;
 
-    const closeMenuOnScroll = () => setMenuAnchor(null);
+    const closeMenuOnScroll = () => {
+      if (menuCloseTimeout.current) clearTimeout(menuCloseTimeout.current);
+      menuCloseTimeout.current = null;
+      setOpenMenuTitle(null);
+      setMenuAnchor(null);
+    };
 
     window.addEventListener('scroll', closeMenuOnScroll, true);
 
@@ -74,7 +116,10 @@ export function MainNavigation({
     );
 
     if (item.children?.length) {
-      const isOpen = orientation === 'horizontal' ? Boolean(menuAnchor) : expandedItem === item.title;
+      const isOpen =
+        orientation === 'horizontal'
+          ? Boolean(menuAnchor) && openMenuTitle === item.title
+          : expandedItem === item.title;
 
       return (
         <Box key={item.title} sx={{ position: 'relative' }}>
@@ -83,11 +128,17 @@ export function MainNavigation({
             aria-haspopup={orientation === 'horizontal' ? 'menu' : undefined}
             onClick={(event) => {
               if (orientation === 'horizontal') {
-                setMenuAnchor(menuAnchor ? null : event.currentTarget);
+                openMenu(item.title, event.currentTarget);
               } else {
                 setExpandedItem(isOpen ? null : item.title);
               }
             }}
+            onMouseEnter={
+              orientation === 'horizontal'
+                ? (event) => openMenu(item.title, event.currentTarget)
+                : undefined
+            }
+            onMouseLeave={orientation === 'horizontal' ? scheduleMenuClose : undefined}
             endIcon={
               <Iconify
                 width={16}
@@ -122,9 +173,22 @@ export function MainNavigation({
           {orientation === 'horizontal' ? (
             <Menu
               anchorEl={menuAnchor}
-              open={Boolean(menuAnchor)}
-              onClose={() => setMenuAnchor(null)}
+              open={isOpen}
+              onClose={closeMenu}
               disableScrollLock
+              slotProps={{
+                root: {
+                  sx: { pointerEvents: 'none' },
+                },
+                backdrop: {
+                  sx: { pointerEvents: 'none' },
+                },
+                paper: {
+                  sx: { pointerEvents: 'auto' },
+                  onMouseEnter: clearMenuCloseTimeout,
+                  onMouseLeave: scheduleMenuClose,
+                },
+              }}
             >
               {item.children.map((child) => (
                 <MenuItem
@@ -132,9 +196,15 @@ export function MainNavigation({
                   component={RouterLink}
                   href={child.path}
                   onClick={() => {
-                    setMenuAnchor(null);
+                    closeMenu();
                     onNavigate?.();
                   }}
+                  sx={(theme) => ({
+                    color: theme.vars.palette.primary.main,
+                    '&:hover, &.Mui-focusVisible': {
+                      color: theme.vars.palette.primary.main,
+                    },
+                  })}
                 >
                   {child.title}
                 </MenuItem>
